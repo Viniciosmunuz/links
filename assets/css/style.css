@@ -29,6 +29,12 @@
   --shadow-card: 0 24px 60px -30px rgba(0, 0, 0, .9);
   --shadow-lift: 0 22px 44px -20px rgba(0, 0, 0, .85);
 
+  /* galeria: sombra da carta da frente e das de trás do leque */
+  --shadow-stack-front: 0 28px 56px -18px rgba(0, 0, 0, .8), 0 8px 20px rgba(0, 0, 0, .3);
+  --shadow-stack-side:  0 12px 28px rgba(0, 0, 0, .45);
+  /* fundo da capa em tela cheia — escuro nos dois temas, é visor de foto */
+  --overlay: rgba(6, 10, 20, .95);
+
   --r-xl: 30px;
   --r-lg: 20px;
   --r-md: 16px;
@@ -53,6 +59,9 @@
 
   --shadow-card: 0 24px 50px -30px rgba(15, 23, 42, .35);
   --shadow-lift: 0 22px 40px -22px rgba(15, 23, 42, .30);
+
+  --shadow-stack-front: 0 28px 56px -18px rgba(15, 23, 42, .42), 0 8px 20px rgba(15, 23, 42, .12);
+  --shadow-stack-side:  0 12px 28px rgba(15, 23, 42, .18);
 }
 
 * { box-sizing: border-box; }
@@ -463,6 +472,264 @@ a { color: inherit; }
 [data-theme="light"] .t-light { border-color: rgba(15, 23, 42, .12); }
 [data-theme="light"] .t-light::after {
   background: radial-gradient(120% 90% at 50% -20%, rgba(15, 23, 42, .07), transparent 60%);
+}
+
+/* =========================================================
+   GALERIA — pilha de cartas
+   Portada do Template Pousada: a carta da frente no centro, as vizinhas
+   abertas em leque, menores e um pouco mais baixas. Lá as cartas são
+   retrato 2:3; aqui são quadradas, pra caber a capa dos projetos.
+
+   A geometria do leque (deslocamento, escala, degrau) está em cardPose()
+   no app.js, não aqui. O que anima é só transform e opacity.
+   ========================================================= */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stack {
+  /* lado da carta da frente; o resto do leque deriva dele.
+     Num celular de 390px dá ~226px; no desktop para em 250px. */
+  --card: clamp(196px, 58vw, 250px);
+  position: relative;
+  touch-action: pan-y;
+}
+
+/* objeto invisível que reserva a altura do palco */
+.stack__measure { height: var(--card); }
+
+.stack__list {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stack__item {
+  position: absolute;
+  height: 100%;
+  will-change: transform, opacity;
+  /* longa e com saída macia: o leque assenta em vez de travar no fim */
+  transition: transform .85s cubic-bezier(.16, 1, .3, 1), opacity .55s ease-out;
+}
+/* enquanto o dedo está na tela a carta acompanha sem atraso */
+.stack.is-dragging .stack__item { transition: none; }
+
+.stack__card {
+  position: relative;
+  display: block;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface-flat);
+  box-shadow: var(--shadow-stack-side);
+  transition: box-shadow .32s ease-out;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* fio claro por dentro: recorta a capa do fundo, senão a borda some */
+.stack__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  pointer-events: none;
+}
+.stack.is-dragging .stack__card { cursor: grabbing; }
+
+.stack__card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.stack__item[data-state="front"] .stack__card {
+  box-shadow: var(--shadow-stack-front);
+  cursor: zoom-in;
+}
+
+/* o :focus-visible global põe raio de 6px; aqui o raio é o da carta */
+.stack__card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: var(--r-lg);
+}
+
+/* setas: o mesmo vidro da gaveta do tema e da seta de scroll */
+.stack__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 7;
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  margin-top: -20px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface-flat) 80%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color .18s ease-out, transform .18s ease-out;
+}
+.stack__arrow:hover,
+.stack__arrow:focus-visible {
+  background-color: var(--surface-flat);
+  transform: scale(1.07);
+  border-radius: 50%;
+}
+.stack__arrow:active { transform: scale(.97); }
+.stack__arrow svg { width: 17px; height: 17px; }
+.stack__arrow--prev { left: -6px; }
+.stack__arrow--next { right: -6px; }
+
+/* um ponto por carta; a atual é marcada pelo favicon (o ícone da aba do
+   navegador), como o template faz com o dele. O alvo de toque fica com
+   a mesma altura nos dois estados, então os pontos não pulam. */
+.stack__dots {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: -4px;
+}
+.stack__dot {
+  box-sizing: content-box;
+  width: 7px; height: 7px;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--muted) 45%, transparent);
+  background-clip: content-box;
+  cursor: pointer;
+  transition: background-color .16s ease-out;
+}
+.stack__dot[aria-selected="true"] {
+  width: 15px; height: 15px;
+  padding: 4px 7px;
+  background: url("../img/favicon.svg") center / contain no-repeat;
+  border-radius: 0;
+}
+.stack__dot:focus-visible { outline-offset: 0; }
+
+/* ---------- capa em tela cheia ---------- */
+.lightbox {
+  width: 100%; height: 100%;
+  max-width: none; max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--overlay);
+  color: #FFFFFF;
+}
+.lightbox[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.lightbox::backdrop { background: var(--overlay); }
+
+.lightbox__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 8px;
+}
+.lightbox__count {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .75);
+}
+.lightbox__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 0 76px;
+  touch-action: pan-y;
+}
+.lightbox__img {
+  display: block;
+  width: auto; height: auto;
+  max-width: 100%; max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--r-md);
+  transition: opacity .25s ease-out;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.lightbox__img.is-loading { opacity: 0; }
+.lightbox__caption {
+  margin: 0;
+  padding: 12px 20px calc(18px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, .85);
+}
+.lightbox__btn {
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background-color .16s ease-out;
+}
+.lightbox__btn:hover,
+.lightbox__btn:focus-visible { background: rgba(255, 255, 255, .24); border-radius: 50%; }
+.lightbox__btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+.lightbox__btn svg { width: 20px; height: 20px; }
+.lightbox__arrow {
+  position: absolute;
+  top: 50%;
+  margin-top: -22px;
+}
+.lightbox__arrow--prev { left: 16px; }
+.lightbox__arrow--next { right: 16px; }
+
+/* no celular a capa ocupa a largura toda e as setas ficam por cima dela,
+   com fundo mais fechado pra aparecer sobre capa clara */
+@media (max-width: 640px) {
+  .lightbox__stage { padding: 0 8px; }
+  .lightbox__arrow { background: rgba(6, 10, 20, .55); }
+  .lightbox__arrow--prev { left: 12px; }
+  .lightbox__arrow--next { right: 12px; }
+}
+
+html.lightbox-open { overflow: hidden; }
+
+/* texto que só o leitor de tela recebe */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* =========================================================

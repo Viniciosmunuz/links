@@ -20,6 +20,7 @@ assets/
   js/app.js                monta a página a partir do data.js
   img/avatar.jpg           sua foto, fundo já trocado pelo azul sólido
   img/og.jpg               imagem de preview em redes sociais (1200x630)
+  img/galeria/             capas quadradas da galeria, cada uma em -800.jpg e -480.jpg
 ```
 
 ## Editando
@@ -31,6 +32,7 @@ Praticamente tudo mora em **`assets/js/data.js`**:
 | Nome, @, bio, local | `profile` |
 | Fileira de ícones com números | `stats` (deixe `[]` pra esconder a seção) |
 | Cards de link | `links` |
+| Galeria (pilha de cartas) | `gallery` (menos de 3 itens esconde a seção) |
 
 ### Cards de link
 
@@ -48,7 +50,7 @@ Praticamente tudo mora em **`assets/js/data.js`**:
 
 **Ícones disponíveis:** `mail` `github` `facebook` `figma` `dev` `instagram`
 `linkedin` `whatsapp` `x` `youtube` `spotify` `dribbble` `behance` `globe`
-`scissors`
+`scissors` `car` `bot` `menu` `bed`
 
 **Temas de cor:** `t-email` `t-facebook` `t-github` `t-figma` `t-x` `t-instagram`
 `t-linkedin` `t-whatsapp` `t-youtube` `t-spotify` `t-behance` `t-dribbble`
@@ -56,6 +58,25 @@ Praticamente tudo mora em **`assets/js/data.js`**:
 
 Um card com `action: "copy"` copia o texto em vez de abrir o link — é o que o
 card de Email faz hoje.
+
+### Galeria
+
+É a mesma pilha de cartas da galeria do
+[Template Pousada](https://viniciosmunuz.github.io/Tamplate.pousada/): leque
+aberto pros lados, arraste, setas, pontos, passa sozinha a cada 7 s e a carta
+da frente abre em tela cheia. A diferença é que aqui as cartas são quadradas.
+
+```js
+{ img: "barberflow-1", name: "BarberFlow", alt: "descrição da imagem" }
+```
+
+`img` é o nome do arquivo em `assets/img/galeria/` sem o sufixo: tem que existir
+`barberflow-1-800.jpg` e `barberflow-1-480.jpg`, os dois quadrados. `name` vai
+pro leitor de tela e pros pontos; `alt` vira a legenda da tela cheia.
+
+As capas de BarberFlow e Template Pousada usam prints reais dos sites no ar.
+As de Auto Peças e Chatbot Papaleguas são **telas ilustrativas**, montadas a
+partir do README de cada repositório, porque esses dois não estão publicados.
 
 ### Cores
 
@@ -110,6 +131,7 @@ Tudo preenchido com dados reais, conferidos em 20/08/2026:
 | WhatsApp | link QR (`wa.me/qr/…`) |
 | Portfólio | [viniciosmunuz.github.io](https://viniciosmunuz.github.io) |
 | BarberFlow | [deploy `-smoky`](https://fullstackweek-barber-v2-smoky.vercel.app) — **não** o `-tawny`, que está com 500 |
+| Template Pousada | [viniciosmunuz.github.io/Tamplate.pousada](https://viniciosmunuz.github.io/Tamplate.pousada/) — o "Tamplate" com A é o nome do repositório |
 
 **O número de telefone não aparece em lugar nenhum da página**, por decisão dele.
 O link do WhatsApp é o QR curto, que abre a conversa sem revelar o número — se um
@@ -120,4 +142,9 @@ dia alguém trocar por `wa.me/55DDDNUMERO`, o número volta a ficar exposto na U
 A página teve uma galeria com abas (Todos / Projetos / Portfólio) e 7 capturas
 de tela dos projetos. **Foi removida em 20/08/2026** a pedido — HTML, CSS, o
 `renderGallery` do `app.js` e o bloco `gallery` do `data.js` saíram junto, e as
-imagens foram apagadas. Se um dia voltar, é preciso reconstruir os quatro.
+imagens foram apagadas.
+
+**Em 22/09/2026 voltou uma galeria, em outro formato:** a pilha de cartas do
+Template Pousada, com 8 capas quadradas (duas por projeto). No mesmo dia o card
+"Menu Online" (em construção, sem link) deu lugar ao "Template Pousada". O
+estado anterior ficou guardado na tag `backup/antes-galeria`.

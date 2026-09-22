@@ -109,6 +109,13 @@ const ICONS = {
     <circle cx="17" cy="16" r="1.4" fill="currentColor" stroke="none"/>
   </svg>`,
 
+  bed: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 5.5v13M3 15.5h18v3"/>
+    <path d="M21 15.5v-3a2.5 2.5 0 0 0-2.5-2.5H10.5v5.5"/>
+    <circle cx="6.7" cy="12.3" r="1.8" opacity=".55"/>
+  </svg>`,
+
   globe: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
     <circle cx="12" cy="12" r="9.4"/>
     <path d="M2.9 9.6h18.2M2.9 14.4h18.2"/>

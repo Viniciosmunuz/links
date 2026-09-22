@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20260922">
 
 <script>
   // Aplica o tema antes de pintar a tela, pra não dar "flash" branco.
@@ -110,6 +110,28 @@
     <!-- ---------- LINKS (grid bento) ---------- -->
     <section class="links reveal" id="links" aria-label="Meus links"></section>
 
+    <!-- ---------- GALERIA (pilha de cartas) ----------
+         Mesma pilha da galeria do Template Pousada, com cartas quadradas.
+         As cartas vêm do DATA.gallery; o app.js monta e anima. -->
+    <section class="gallery reveal" id="gallery" aria-label="Galeria dos projetos">
+      <div class="link-divider"><span>Galeria</span></div>
+
+      <div class="stack" id="stack" role="group" aria-roledescription="pilha de cartas"
+           aria-label="Capas dos projetos: arraste para o lado ou toque numa capa para ampliar">
+        <div class="stack__measure" aria-hidden="true"></div>
+        <div class="stack__list" id="stackList"></div>
+        <button class="stack__arrow stack__arrow--prev" type="button" data-stack-prev aria-label="Capa anterior">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="stack__arrow stack__arrow--next" type="button" data-stack-next aria-label="Próxima capa">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="stack__dots" id="stackDots" role="tablist" aria-label="Escolher a capa"></div>
+      <p class="sr-only" id="stackAnnounce" aria-live="polite"></p>
+    </section>
+
     <section class="cta reveal" aria-label="Solicite um orçamento">
       <h2>Seu negócio na internet com mais clientes</h2>
       <p>Sites sob medida para o seu estabelecimento.</p>
@@ -137,8 +159,30 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=9ba8c4a"></script>
-  <script src="assets/js/icons.js?v=9ba8c4a"></script>
-  <script src="assets/js/app.js?v=9ba8c4a"></script>
+  <!-- Capa em tela cheia: abre ao tocar na carta da frente da galeria.
+       <dialog> nativo porque já prende o foco, fecha no Esc e devolve o
+       foco pra carta que abriu. -->
+  <dialog class="lightbox" id="lightbox" aria-label="Capas em tela cheia">
+    <div class="lightbox__top">
+      <p class="lightbox__count" id="lightboxCount" aria-live="polite"></p>
+      <button class="lightbox__btn" type="button" data-lightbox-close aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="lightbox__stage" id="lightboxStage">
+      <button class="lightbox__btn lightbox__arrow lightbox__arrow--prev" type="button" data-lightbox-prev aria-label="Capa anterior">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <img class="lightbox__img" id="lightboxImg" width="800" height="800" alt="" decoding="async">
+      <button class="lightbox__btn lightbox__arrow lightbox__arrow--next" type="button" data-lightbox-next aria-label="Próxima capa">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="lightbox__caption" id="lightboxCaption"></p>
+  </dialog>
+
+  <script src="assets/js/data.js?v=20260922"></script>
+  <script src="assets/js/icons.js?v=20260922"></script>
+  <script src="assets/js/app.js?v=20260922"></script>
 </body>
 </html>

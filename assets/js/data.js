@@ -61,10 +61,30 @@ const DATA = {
       href: "https://github.com/Viniciosmunuz/botativopapaleguas"
     },
     {
-      icon: "menu", theme: "t-linkedin", span: 3,
-      title: "Menu Online", sub: "Projeto em construção",
-      href: "#"
+      icon: "bed", theme: "t-linkedin", span: 3,
+      title: "Template Pousada", sub: "Site para pousadas",
+      href: "https://viniciosmunuz.github.io/Tamplate.pousada/"
     },
+  ],
+
+  /* ---------- GALERIA (pilha de cartas) ----------
+     A mesma pilha da galeria do Template Pousada, com cartas quadradas.
+     img = nome do arquivo em assets/img/galeria/, que existe em dois
+     tamanhos: NOME-800.jpg e NOME-480.jpg (quadrados).
+     A pilha precisa de 3 cartas ou mais; com 5 ou mais o leque fica cheio
+     dos dois lados. A ordem alterna os projetos pra carta vizinha nunca
+     repetir o mesmo.
+     Auto Peças e Chatbot são telas ilustrativas, montadas a partir do
+     README de cada repositório; BarberFlow e Pousada são prints reais. */
+  gallery: [
+    { img: "barberflow-1", name: "BarberFlow",         alt: "BarberFlow: busca de barbearias no navegador e no celular" },
+    { img: "pousada-1",    name: "Template Pousada",   alt: "Template Pousada: página inicial da Pousada Encanto da Floresta no navegador e no celular" },
+    { img: "autopecas-1",  name: "Auto Peças",         alt: "Auto Peças: painel com estoque, vendas do dia e lucro do mês" },
+    { img: "chatbot-1",    name: "Chatbot Papaleguas", alt: "Chatbot Papaleguas: pedido de delivery confirmado no WhatsApp" },
+    { img: "barberflow-2", name: "BarberFlow",         alt: "BarberFlow: página da barbearia com a equipe e os serviços para agendar" },
+    { img: "pousada-2",    name: "Template Pousada",   alt: "Template Pousada: acomodações e galeria da pousada no celular" },
+    { img: "autopecas-2",  name: "Auto Peças",         alt: "Auto Peças: resumo do dia e vendas da semana no celular" },
+    { img: "chatbot-2",    name: "Chatbot Papaleguas", alt: "Chatbot Papaleguas: do cardápio ao pedido confirmado no WhatsApp" },
   ],
 
   /* ---------- RODAPÉ ---------- */
