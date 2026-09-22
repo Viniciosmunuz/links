@@ -74,6 +74,9 @@ const DATA = {
      A pilha precisa de 3 cartas ou mais; com 5 ou mais o leque fica cheio
      dos dois lados. A ordem alterna os projetos pra carta vizinha nunca
      repetir o mesmo.
+     A setinha ↗ no canto da carta da frente abre o projeto: o link vem do
+     card de "links" com o mesmo título (name). Pra mandar pra outro lugar,
+     ponha href: "https://..." na carta.
      Auto Peças e Chatbot são telas ilustrativas, montadas a partir do
      README de cada repositório; BarberFlow e Pousada são prints reais. */
   gallery: [

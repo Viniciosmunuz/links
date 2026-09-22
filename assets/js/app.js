@@ -194,6 +194,22 @@
 
       card.appendChild(img);
       item.appendChild(card);
+
+      /* setinha do canto: abre a página do projeto. Vem do href da própria
+         carta ou, sem ele, do card de link com o mesmo título. Fica fora do
+         <button> da carta porque link dentro de botão não é HTML válido. */
+      const project = (DATA.links || []).find((l) => l.title === g.name);
+      const href = g.href || (project && project.href);
+      if (href && href !== "#") {
+        const open = el("a", "stack__open");
+        open.href = href;
+        open.target = "_blank";
+        open.rel = "noopener noreferrer";
+        open.setAttribute("aria-label", "Abrir " + g.name);
+        open.innerHTML = ICONS.external;
+        item.appendChild(open);
+      }
+
       wrap.appendChild(item);
     });
     return true;
@@ -262,6 +278,9 @@
         // carta invisível sai da leitura e da tabulação
         item.setAttribute("aria-hidden", p.opacity === 0 ? "true" : "false");
         item.querySelector(".stack__card").tabIndex = p.opacity === 0 ? -1 : 0;
+        // a setinha só existe pra carta da frente, inclusive no Tab
+        const open = item.querySelector(".stack__open");
+        if (open) open.tabIndex = i === front ? 0 : -1;
       });
 
       Array.from(dots.children).forEach((b, i) =>
@@ -353,6 +372,15 @@
       card.addEventListener("keydown", (e) => {
         if (e.key === "ArrowRight") { e.preventDefault(); goTo(front + 1); resume(); }
         if (e.key === "ArrowLeft")  { e.preventDefault(); goTo(front - 1); resume(); }
+      });
+    });
+
+    /* mesma regra da carta: se o dedo andou, foi arraste, e a página do
+       projeto não abre — senão todo arraste que terminasse em cima da
+       setinha abriria uma aba nova */
+    stack.querySelectorAll(".stack__open").forEach((open) => {
+      open.addEventListener("click", (e) => {
+        if (lastGesture > 6) { lastGesture = 0; e.preventDefault(); }
       });
     });
 

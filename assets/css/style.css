@@ -34,6 +34,9 @@
   --shadow-stack-side:  0 12px 28px rgba(0, 0, 0, .45);
   /* fundo da capa em tela cheia — escuro nos dois temas, é visor de foto */
   --overlay: rgba(6, 10, 20, .95);
+  /* botão por cima de imagem (setinha da galeria), igual nos dois temas */
+  --chip-on-image:       rgba(8, 12, 22, .52);
+  --chip-on-image-hover: rgba(8, 12, 22, .72);
 
   --r-xl: 30px;
   --r-lg: 20px;
@@ -560,6 +563,41 @@ a { color: inherit; }
 .stack__item[data-state="front"] .stack__card {
   box-shadow: var(--shadow-stack-front);
   cursor: zoom-in;
+}
+
+/* setinha do canto: abre a página do projeto. Chip escuro translúcido pra
+   aparecer em cima de qualquer capa, clara (Auto Peças) ou escura. Só a
+   carta da frente mostra; nas de trás ela some e não recebe toque. */
+.stack__open {
+  position: absolute;
+  top: 10px; right: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: var(--chip-on-image);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  opacity: 1;
+  transition: opacity .45s ease-out .12s, transform .2s ease, background-color .2s ease;
+}
+.stack__open .link__ext {
+  position: static;
+  width: 15px; height: 15px;
+  opacity: 1;
+}
+.stack__open:hover { transform: scale(1.08); background-color: var(--chip-on-image-hover); }
+.stack__open:hover .link__ext { transform: translate(1px, -1px); }
+.stack__open:active { transform: scale(.96); }
+.stack__open:focus-visible { outline-offset: 2px; border-radius: 50%; }
+
+.stack__item[data-state="side"] .stack__open {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease-out;
 }
 
 /* o :focus-visible global põe raio de 6px; aqui o raio é o da carta */
