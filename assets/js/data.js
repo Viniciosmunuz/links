@@ -45,6 +45,12 @@ const DATA = {
       action: "copy", copy: "jvinipmuniz@gmail.com"
     },
     {
+      // card largo, igual ao de Email: é o projeto maior, abre a plataforma no ar
+      icon: "menufacil", theme: "t-menufacil", span: 6,
+      title: "MenuFácil", sub: "Seu cardápio, mais perto do cliente",
+      href: "https://menufacil-zeta.vercel.app"
+    },
+    {
       // slot estreito: subtítulo curto, senão o texto é cortado
       icon: "scissors", theme: "t-light", span: 3,
       title: "BarberFlow", sub: "Meu projeto",
@@ -80,10 +86,12 @@ const DATA = {
      Auto Peças e Chatbot são telas ilustrativas, montadas a partir do
      README de cada repositório; BarberFlow e Pousada são prints reais. */
   gallery: [
+    { img: "menufacil-1",  name: "MenuFácil",          alt: "MenuFácil: plataforma de cardápio digital no navegador e no celular" },
     { img: "barberflow-1", name: "BarberFlow",         alt: "BarberFlow: busca de barbearias no navegador e no celular" },
     { img: "pousada-1",    name: "Template Pousada",   alt: "Template Pousada: página inicial da Pousada Encanto da Floresta no navegador e no celular" },
     { img: "autopecas-1",  name: "Auto Peças",         alt: "Auto Peças: painel com estoque, vendas do dia e lucro do mês" },
     { img: "chatbot-1",    name: "Chatbot Papaleguas", alt: "Chatbot Papaleguas: pedido de delivery confirmado no WhatsApp" },
+    { img: "menufacil-2",  name: "MenuFácil",          alt: "MenuFácil: página do restaurante e cardápio com os pratos, no celular" },
     { img: "barberflow-2", name: "BarberFlow",         alt: "BarberFlow: página da barbearia com a equipe e os serviços para agendar" },
     { img: "pousada-2",    name: "Template Pousada",   alt: "Template Pousada: acomodações e galeria da pousada no celular" },
     { img: "autopecas-2",  name: "Auto Peças",         alt: "Auto Peças: resumo do dia e vendas da semana no celular" },

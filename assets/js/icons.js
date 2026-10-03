@@ -1,7 +1,7 @@
 /* =========================================================
    icons.js — SVGs inline, sem dependência externa.
-   Todos usam viewBox 0 0 24 24 e herdam a cor via currentColor,
-   exceto o Figma, que é colorido de propósito (igual ao design).
+   Todos usam viewBox 0 0 24 24 e herdam a cor via currentColor, exceto o
+   Figma e o MenuFácil, que são coloridos de propósito (são logos).
    Pra trocar por outro pacote de ícones, é só substituir a string.
    ========================================================= */
 
@@ -107,6 +107,23 @@ const ICONS = {
     <path d="M4 5.5h16v13H4z"/>
     <path d="M7 9h10M7 12.5h7M7 16h4"/>
     <circle cx="17" cy="16" r="1.4" fill="currentColor" stroke="none"/>
+  </svg>`,
+
+  /* A logo do MenuFácil, a mesma de src/app/icon.svg do projeto: viewBox
+     próprio (é mais larga que alta) e laranja da marca, não currentColor. */
+  menufacil: `<svg viewBox="40 44 690 586" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g fill="none" stroke="#F9680B" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="452" cy="100" r="31" stroke-width="32"/>
+      <path d="M231 296A236 236 0 0 1 688 374" stroke-width="44"/>
+      <path d="M283 310A181 181 0 0 1 460 194" stroke-width="24"/>
+      <path d="M123 300H233" stroke-width="44"/>
+      <path d="M69 380H170" stroke-width="44"/>
+      <path d="M241 380H696" stroke-width="46"/>
+      <path d="M114 458H335" stroke-width="44"/>
+      <path d="M243 458V515" stroke-width="44"/>
+      <path d="M690 446L670 506" stroke-width="42"/>
+    </g>
+    <path fill="#F9680B" fill-rule="evenodd" d="M218 498H692V508A122 122 0 0 1 570 620H340A122 122 0 0 1 218 508ZM425 545H483A11 11 0 0 1 483 567H425A11 11 0 0 1 425 545Z"/>
   </svg>`,
 
   bed: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"

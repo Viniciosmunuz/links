@@ -50,11 +50,12 @@ Praticamente tudo mora em **`assets/js/data.js`**:
 
 **Ícones disponíveis:** `mail` `github` `facebook` `figma` `dev` `instagram`
 `linkedin` `whatsapp` `x` `youtube` `spotify` `dribbble` `behance` `globe`
-`scissors` `car` `bot` `menu` `bed`
+`scissors` `car` `bot` `menu` `bed` `menufacil` (a logo, em laranja da marca)
 
 **Temas de cor:** `t-email` `t-facebook` `t-github` `t-figma` `t-x` `t-instagram`
 `t-linkedin` `t-whatsapp` `t-youtube` `t-spotify` `t-behance` `t-dribbble`
 `t-accent` (amarelo do Figma) `t-light` (branco)
+`t-menufacil` (preto quente do app do MenuFácil)
 
 Um card com `action: "copy"` copia o texto em vez de abrir o link — é o que o
 card de Email faz hoje.
@@ -74,7 +75,7 @@ da frente abre em tela cheia. A diferença é que aqui as cartas são quadradas.
 `barberflow-1-800.jpg` e `barberflow-1-480.jpg`, os dois quadrados. `name` vai
 pro leitor de tela e pros pontos; `alt` vira a legenda da tela cheia.
 
-As capas de BarberFlow e Template Pousada usam prints reais dos sites no ar.
+As capas de MenuFácil, BarberFlow e Template Pousada usam prints reais dos sites no ar.
 As de Auto Peças e Chatbot Papaleguas são **telas ilustrativas**, montadas a
 partir do README de cada repositório, porque esses dois não estão publicados.
 
@@ -132,6 +133,7 @@ Tudo preenchido com dados reais, conferidos em 20/08/2026:
 | Portfólio | [viniciosmunuz.github.io](https://viniciosmunuz.github.io) |
 | BarberFlow | [deploy `-smoky`](https://fullstackweek-barber-v2-smoky.vercel.app) — **não** o `-tawny`, que está com 500 |
 | Template Pousada | [viniciosmunuz.github.io/Tamplate.pousada](https://viniciosmunuz.github.io/Tamplate.pousada/) — o "Tamplate" com A é o nome do repositório |
+| MenuFácil | [menufacil-zeta.vercel.app](https://menufacil-zeta.vercel.app) — repositório `Menufacil` |
 
 **O número de telefone não aparece em lugar nenhum da página**, por decisão dele.
 O link do WhatsApp é o QR curto, que abre a conversa sem revelar o número — se um

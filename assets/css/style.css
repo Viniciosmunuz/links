@@ -469,6 +469,8 @@ a { color: inherit; }
 .t-behance   { background: linear-gradient(160deg, #2E6BFF 0%, #0F3FCC 100%); }
 .t-dribbble  { background: linear-gradient(160deg, #F27BA5 0%, #E0457B 100%); }
 .t-accent    { background: linear-gradient(150deg, #FFD963 0%, #F5AE00 100%); --ink: #1A1300; }
+/* MenuFácil: o preto quente do app dele, pra logo laranja ficar em casa */
+.t-menufacil { background: linear-gradient(150deg, #2A1A0D 0%, #120C07 100%); }
 .t-light     { background: linear-gradient(150deg, #FFFFFF 0%, #E7ECF3 100%); --ink: #0F172A; }
 
 .t-light .link__badge { background: rgba(15, 23, 42, .07); border-color: rgba(15, 23, 42, .12); }
