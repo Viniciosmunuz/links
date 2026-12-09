@@ -12,7 +12,7 @@ const DATA = {
     initials: "VM",                    // só aparece se o avatar não carregar
 
     role:    "Desenvolvedor de software",
-    tagline: "Do primeiro commit ao deploy: eu cuido do site inteiro, do código ao ar.",
+    tagline: "Do primeiro commit ao deploy.",
     stack:   ["Next.js", "TypeScript", "Node", "PostgreSQL"],
 
     location: "Manaus, AM",
@@ -53,7 +53,7 @@ const DATA = {
          de uma familia, e quem abrisse o link veria e poderia mudar a
          resposta dela. As capas da galeria e que mostram o convite. */
       icon: "conectta", theme: "t-conectta", span: 3,
-      title: "Conectta", sub: "Convite que confirma quem vai",
+      title: "Conectta", sub: "Convite com confirmação",
       href: "https://conectta-convites.netlify.app/login"
     },
     {

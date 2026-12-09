@@ -122,13 +122,13 @@ a { color: inherit; }
 /* ---------- gaveta de atalhos ---------- */
 .floating-drawer {
   position: fixed;
-  top: 18px; right: 18px;
+  top: 14px; right: 14px;
   z-index: 20;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 4px;
-  border-radius: 14px;
+  padding: 3px;
+  border-radius: 12px;
   border: 1px solid var(--border-strong);
   background: color-mix(in srgb, var(--surface-flat) 78%, transparent);
   backdrop-filter: blur(14px);
@@ -140,8 +140,8 @@ a { color: inherit; }
 .theme-switch {
   display: grid;
   place-items: center;
-  width: 38px; height: 38px;
-  border-radius: 12px;
+  width: 32px; height: 32px;
+  border-radius: 10px;
   cursor: pointer;
   color: var(--text-soft);
   transition: color .2s ease, background .2s ease;
@@ -152,7 +152,7 @@ a { color: inherit; }
 
 .ts-icon {
   grid-area: 1 / 1;
-  width: 19px; height: 19px;
+  width: 16px; height: 16px;
   transition: opacity .3s ease, transform .45s cubic-bezier(.34, 1.3, .64, 1);
 }
 .ts-sun  { opacity: 0; transform: rotate(-80deg) scale(.5); }
@@ -184,13 +184,13 @@ a { color: inherit; }
   flex: none;
   width: 88px; height: 88px;
   border-radius: 24px;
+  /* o azul vem da propria foto, que cobre a caixa inteira */
   background: color-mix(in srgb, var(--text) 12%, transparent);
   box-shadow: 0 14px 28px -16px rgba(0, 0, 0, .8);
   overflow: hidden;
   display: grid; place-items: center;
 }
-/* o fundo azul da foto desentoaria numa pagina sem cor */
-.profile__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); }
+.profile__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .profile__avatar .initials {
   font-size: 30px; font-weight: 800; letter-spacing: -.02em;
   color: var(--text);
@@ -247,6 +247,10 @@ a { color: inherit; }
   font-size: 11.5px; font-weight: 600;
   letter-spacing: .01em;
   color: var(--text-soft);
+}
+
+@media (max-width: 420px) {
+  .meta__dot { display: none; }
 }
 
 @media (max-width: 360px) {
