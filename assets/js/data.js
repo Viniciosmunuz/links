@@ -11,7 +11,7 @@ const DATA = {
     avatar: "assets/img/avatar.jpg",   // fundo branco da foto trocado pelo azul do círculo
     initials: "VM",                    // só aparece se o avatar não carregar
 
-    role:    "Desenvolvedor de software",
+    role:    "Desenvolvedor de sistemas",
     tagline: "Do primeiro commit ao deploy.",
     stack:   ["Next.js", "TypeScript", "Node", "PostgreSQL"],
 
