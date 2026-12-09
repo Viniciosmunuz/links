@@ -51,11 +51,12 @@ const DATA = {
       href: "https://menufacil-zeta.vercel.app"
     },
     {
-      /* O link abre um convite de verdade, com o token de uma familia.
-         Pra trocar por outra, e so pegar o link dela no painel. */
+      /* Abre a entrada do painel, nao o convite: cada convite tem o token
+         de uma familia, e quem abrisse o link veria e poderia mudar a
+         resposta dela. As capas da galeria e que mostram o convite. */
       icon: "conectta", theme: "t-conectta", span: 6,
       title: "Conectta", sub: "Convite que confirma quem vai",
-      href: "https://conectta-convites.netlify.app/convite/84f932c676f52d69453784e0948dd8b1"
+      href: "https://conectta-convites.netlify.app/login"
     },
     {
       // slot estreito: subtítulo curto, senão o texto é cortado
