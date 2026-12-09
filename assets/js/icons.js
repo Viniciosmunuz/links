@@ -2,6 +2,9 @@
    icons.js — SVGs inline, sem dependência externa.
    Todos usam viewBox 0 0 24 24 e herdam a cor via currentColor, exceto o
    Figma e o MenuFácil, que são coloridos de propósito (são logos).
+   Nos envelopes, o vinco é desenhado com var(--surface-flat): assim ele
+   acompanha o fundo do cartão e aparece nos dois temas — se fosse preto
+   fixo, sumiria no tema claro, onde o envelope já é escuro.
    Pra trocar por outro pacote de ícones, é só substituir a string.
    ========================================================= */
 
@@ -9,7 +12,7 @@ const ICONS = {
 
   mail: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path d="M2.5 8.2A3.5 3.5 0 0 1 6 4.7h12a3.5 3.5 0 0 1 3.5 3.5v7.6a3.5 3.5 0 0 1-3.5 3.5H6a3.5 3.5 0 0 1-3.5-3.5V8.2Z" fill="currentColor"/>
-    <path d="m4.9 8.1 6.1 4.2a1.8 1.8 0 0 0 2 0l6.1-4.2" fill="none" stroke="rgba(0,0,0,.38)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="m4.9 8.1 6.1 4.2a1.8 1.8 0 0 0 2 0l6.1-4.2" fill="none" stroke="var(--surface-flat)" stroke-width="1.8" stroke-linecap="round"/>
   </svg>`,
 
   github: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -128,8 +131,8 @@ const ICONS = {
 
   conectta: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <rect x="2.4" y="5" width="19.2" height="14" rx="3.2" fill="currentColor"/>
-    <path d="m4.6 8.4 6.3 4.3a2 2 0 0 0 2.2 0l6.3-4.3" fill="none" stroke="rgba(0,0,0,.34)" stroke-width="1.7" stroke-linecap="round"/>
-    <path d="M12 17.7c-1.7-1.2-3-2.3-3-3.5a1.55 1.55 0 0 1 3-.6 1.55 1.55 0 0 1 3 .6c0 1.2-1.3 2.3-3 3.5Z" fill="rgba(0,0,0,.34)"/>
+    <path d="m4.6 8.4 6.3 4.3a2 2 0 0 0 2.2 0l6.3-4.3" fill="none" stroke="var(--surface-flat)" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M12 17.7c-1.7-1.2-3-2.3-3-3.5a1.55 1.55 0 0 1 3-.6 1.55 1.55 0 0 1 3 .6c0 1.2-1.3 2.3-3 3.5Z" fill="var(--surface-flat)"/>
   </svg>`,
 
   bed: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"

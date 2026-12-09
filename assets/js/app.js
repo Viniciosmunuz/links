@@ -518,7 +518,7 @@
     const apply = (t) => {
       root.setAttribute("data-theme", t);
       localStorage.setItem("theme", t);
-      if (meta) meta.setAttribute("content", t === "light" ? "#EEF1F6" : "#0B1220");
+      if (meta) meta.setAttribute("content", t === "light" ? "#F4F4F5" : "#0A0A0B");
       if (toggle) toggle.checked = t === "light";
     };
 

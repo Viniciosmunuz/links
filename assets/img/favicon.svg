@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <defs>
     <linearGradient id="bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#183C5B"/>
-      <stop offset="1" stop-color="#07111F"/>
+      <stop stop-color="#232327"/>
+      <stop offset="1" stop-color="#0A0A0B"/>
     </linearGradient>
     <linearGradient id="mark" x1="30" y1="40" x2="100" y2="92" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#5CC9F5"/>
-      <stop offset="1" stop-color="#0593D5"/>
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#B4B4BC"/>
     </linearGradient>
   </defs>
   <rect width="128" height="128" rx="32" fill="url(#bg)"/>
-  <rect x="7" y="7" width="114" height="114" rx="27" fill="none" stroke="#5CC9F5" stroke-opacity=".20" stroke-width="2"/>
+  <rect x="7" y="7" width="114" height="114" rx="27" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="2"/>
   <!-- Monograma VM desenhado em caminho, pra nao depender de fonte instalada. -->
   <path d="M18 40h15.5l13.5 36.5L60.5 40H76L54.5 95h-15L18 40Z" fill="url(#mark)"/>
   <path d="M74 95V40h14l11 24 11-24h14v55h-13.5V64.5L100.5 86h-4L85.5 64.5V95H74Z" fill="url(#mark)"/>
-  <circle cx="101" cy="26" r="4.5" fill="#5CC9F5"/>
+  <circle cx="101" cy="26" r="4.5" fill="#FFFFFF" fill-opacity=".85"/>
 </svg>

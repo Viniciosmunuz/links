@@ -31,26 +31,28 @@ const DATA = {
 
   /* ---------- LINKS (o grid bento) ----------
      span  = quantas colunas de 6 o card ocupa. Use 6 / 4+2 / 3+3.
-     theme = classe de cor (a lista completa está no README).
+     theme = de onde vinha a cor do card. A página agora é neutra e todos
+             desenham igual, mas a classe fica: é ela que volta a colorir
+             se um dia você quiser a paleta de marca de novo.
      action: "copy" faz o card copiar o texto em vez de abrir link.   */
   links: [
     {
+      // o único card largo: é o contato, e o endereço inteiro precisa caber
       icon: "mail", theme: "t-email", span: 6,
       title: "Email", sub: "jvinipmuniz@gmail.com",
       href: "mailto:jvinipmuniz@gmail.com",
       action: "copy", copy: "jvinipmuniz@gmail.com"
     },
     {
-      // card largo, igual ao de Email: é o projeto maior, abre a plataforma no ar
-      icon: "menufacil", theme: "t-menufacil", span: 6,
-      title: "MenuFácil", sub: "Seu cardápio, mais perto do cliente",
+      icon: "menufacil", theme: "t-menufacil", span: 3,
+      title: "MenuFácil", sub: "Sistema para restaurantes",
       href: "https://menufacil-zeta.vercel.app"
     },
     {
       /* Abre a entrada do painel, nao o convite: cada convite tem o token
          de uma familia, e quem abrisse o link veria e poderia mudar a
          resposta dela. As capas da galeria e que mostram o convite. */
-      icon: "conectta", theme: "t-conectta", span: 6,
+      icon: "conectta", theme: "t-conectta", span: 3,
       title: "Conectta", sub: "Convite que confirma quem vai",
       href: "https://conectta-convites.netlify.app/login"
     },
