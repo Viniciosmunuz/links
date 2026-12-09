@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- ============================================================== -->
 
-<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=1">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261003">
+<link rel="stylesheet" href="assets/css/style.css?v=20261209">
 
 <script>
   // Aplica o tema antes de pintar a tela, pra não dar "flash" branco.
@@ -41,36 +41,17 @@
   <div class="glow glow--bottom" aria-hidden="true"></div>
 
   <div class="floating-drawer" aria-label="Atalhos">
-    <label class="pixel-toggle-label" for="themeToggle" title="Alternar tema">
-      <input type="checkbox" id="themeToggle" class="pixel-checkbox" aria-label="Alternar tema">
-      <div class="pixel-toggle-track">
-        <div class="indicator-wrapper indicator-on-wrap">
-          <svg viewBox="0 0 8 8" class="pixel-indicator ind-on" fill="currentColor" aria-hidden="true">
-            <path d="M1,4h2v2H1zm1,1h2v2H2zm1,1h2v2H3zm1,-2h2v3H4zm1,-2h2v3H5zm1,-2h2v3H6z"></path>
-          </svg>
-        </div>
-        <div class="indicator-wrapper indicator-off-wrap">
-          <svg viewBox="0 0 8 8" class="pixel-indicator ind-off" fill="currentColor" aria-hidden="true">
-            <path d="M3,3h2v2H3zM2,2h2v2H2zM1,1h2v2H1zM4,2h2v2H4zM5,1h2v2H5zM2,4h2v2H2zM1,5h2v2H1zM4,4h2v2H4zM5,5h2v2H5z"></path>
-          </svg>
-        </div>
-        <div class="pixel-coin-thumb">
-          <div class="face-svg face-sad">
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M3,2h3v1H3zm7,1h3v-1h-3z"></path>
-              <path d="M4,4h2v3H4zm6,0h2v3h-2z"></path>
-              <path d="M3,11h2v2H3zm8,0h2v2h-2zm-6,-2h6v2H5z"></path>
-            </svg>
-          </div>
-          <div class="face-svg face-happy">
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M3,2h3v1H3zm7,0h3v1h-3z"></path>
-              <path d="M4,4h2v3H4zm6,0h2v3h-2z"></path>
-              <path d="M3,9h2v2H3zm8,0h2v2h-2zm-6,2h6v2H5z"></path>
-            </svg>
-          </div>
-        </div>
-      </div>
+    <label class="theme-switch" for="themeToggle" title="Alternar tema">
+      <input type="checkbox" id="themeToggle" aria-label="Alternar tema">
+      <svg class="ts-icon ts-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"/>
+      </svg>
+      <svg class="ts-icon ts-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.1"/>
+        <path d="M12 2.6v2.1M12 19.3v2.1M4.2 4.2l1.5 1.5M18.3 18.3l1.5 1.5M2.6 12h2.1M19.3 12h2.1M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/>
+      </svg>
     </label>
 
   </div>
@@ -79,29 +60,24 @@
 
     <!-- ---------- HEADER / PERFIL ---------- -->
     <header class="profile reveal">
-      <div class="profile__avatar" id="avatar"></div>
-      <div class="profile__card">
-        <h1 class="profile__name" id="pName"></h1>
-        <p class="profile__handle" id="pHandle"></p>
-
-        <ul class="bio" id="pBio"></ul>
-
-        <div class="profile__meta">
-          <span class="meta">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+      <div class="profile__top">
+        <div class="profile__avatar" id="avatar"></div>
+        <div class="profile__id">
+          <h1 class="profile__name" id="pName"></h1>
+          <p class="profile__role" id="pRole"></p>
+          <p class="profile__meta">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
               <path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>
             </svg>
             <span id="pLocation"></span>
-          </span>
-          <span class="meta__divider" aria-hidden="true"></span>
-          <span class="meta">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>
-            </svg>
+            <span class="meta__dot" aria-hidden="true"></span>
             <span id="pJoined"></span>
-          </span>
+          </p>
         </div>
       </div>
+
+      <p class="profile__tagline" id="pTagline"></p>
+      <ul class="tags" id="pStack" aria-label="Tecnologias que uso"></ul>
     </header>
 
     <!-- ---------- STATS SOCIAIS ---------- -->
@@ -181,8 +157,8 @@
     <p class="lightbox__caption" id="lightboxCaption"></p>
   </dialog>
 
-  <script src="assets/js/data.js?v=20261003"></script>
-  <script src="assets/js/icons.js?v=20261003"></script>
-  <script src="assets/js/app.js?v=20261003"></script>
+  <script src="assets/js/data.js?v=20261209"></script>
+  <script src="assets/js/icons.js?v=20261209"></script>
+  <script src="assets/js/app.js?v=20261209"></script>
 </body>
 </html>

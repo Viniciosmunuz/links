@@ -8,16 +8,12 @@ const DATA = {
   /* ---------- PERFIL ---------- */
   profile: {
     name:   "Vinicios Muniz",
-    handle: "@viniciosmuniz_",
     avatar: "assets/img/avatar.jpg",   // fundo branco da foto trocado pelo azul do círculo
     initials: "VM",                    // só aparece se o avatar não carregar
 
-    bio: [
-      { emoji: "🎈", text: "09.10.2003" },
-      { emoji: "👨‍💻", text: "Análise e Desenvolvimento de Sistemas" },
-      { emoji: "⚙️", text: "Next.js · TypeScript · Node · PostgreSQL" },
-      { emoji: "🚀", text: "Do primeiro commit ao deploy." }
-    ],
+    role:    "Desenvolvedor de software",
+    tagline: "Do primeiro commit ao deploy: eu cuido do site inteiro, do código ao ar.",
+    stack:   ["Next.js", "TypeScript", "Node", "PostgreSQL"],
 
     location: "Manaus, AM",
     joined:   "No GitHub desde 2023"
@@ -30,7 +26,7 @@ const DATA = {
   stats: [
     { icon: "instagram", theme: "t-instagram", value: "1.980",   href: "https://www.instagram.com/viniciosmuniz_", label: "Instagram" },
     { icon: "github",    theme: "t-github",    value: "13 repos", href: "https://github.com/Viniciosmunuz",         label: "GitHub" },
-    { icon: "linkedin",  theme: "t-linkedin",  value: "100",      href: "https://www.linkedin.com/in/vinicios-muniz-332370423/", label: "LinkedIn" },
+    { icon: "linkedin",  theme: "t-linkedin",  value: "100 conexões", href: "https://www.linkedin.com/in/vinicios-muniz-332370423/", label: "LinkedIn" },
   ],
 
   /* ---------- LINKS (o grid bento) ----------

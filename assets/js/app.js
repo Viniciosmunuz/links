@@ -22,7 +22,8 @@
     document.title = p.name + " — Links";
 
     $("#pName").textContent     = p.name;
-    $("#pHandle").textContent   = p.handle;
+    $("#pRole").textContent     = p.role;
+    $("#pTagline").textContent  = p.tagline;
     $("#pLocation").textContent = p.location;
     $("#pJoined").textContent   = p.joined;
 
@@ -39,16 +40,11 @@
       box.appendChild(initials(p));
     }
 
-    // Bio
-    const ul = $("#pBio");
-    (p.bio || []).forEach((line) => {
+    // Stack: uma etiqueta por tecnologia.
+    const ul = $("#pStack");
+    (p.stack || []).forEach((nome) => {
       const li = el("li");
-      if (line.emoji) {
-        const e = el("span", "emoji");
-        e.textContent = line.emoji;
-        li.appendChild(e);
-      }
-      li.appendChild(document.createTextNode(line.text));
+      li.textContent = nome;
       ul.appendChild(li);
     });
   }

@@ -17,8 +17,8 @@
   --muted:     #8E99A9;
 
   /* brilhos de fundo do design */
-  --glow-top:    rgba(158, 51, 80, .55);
-  --glow-bottom: rgba(123, 47, 247, .50);
+  --glow-top:    rgba(158, 51, 80, .30);
+  --glow-bottom: rgba(123, 47, 247, .26);
 
   /* acento — o azul da foto de perfil.
      Troque por #FFC629 pra voltar ao amarelo original do Figma. */
@@ -57,8 +57,8 @@
   --text-soft: #3F4A5C;
   --muted:     #6B7688;
 
-  --glow-top:    rgba(255, 138, 170, .55);
-  --glow-bottom: rgba(150, 105, 255, .40);
+  --glow-top:    rgba(255, 138, 170, .34);
+  --glow-bottom: rgba(150, 105, 255, .24);
 
   --shadow-card: 0 24px 50px -30px rgba(15, 23, 42, .35);
   --shadow-lift: 0 22px 40px -22px rgba(15, 23, 42, .30);
@@ -111,7 +111,7 @@ a { color: inherit; }
   width: 100%;
   max-width: var(--shell);
   margin: 0 auto;
-  padding: 84px 20px calc(40px + env(safe-area-inset-bottom));
+  padding: 68px 20px calc(44px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -124,134 +124,132 @@ a { color: inherit; }
   z-index: 20;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 5px;
-  border-radius: 15px;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
   border: 1px solid var(--border-strong);
   background: color-mix(in srgb, var(--surface-flat) 78%, transparent);
   backdrop-filter: blur(14px);
   box-shadow: var(--shadow-card);
 }
-.pixel-toggle-label { display: inline-block; cursor: pointer; user-select: none; }
-.pixel-checkbox { display: none; }
-.pixel-toggle-track {
-  width: 5em; height: 2.5em;
-  border-radius: 3em;
-  background: #0e0f12;
-  border: 4px solid #16171d;
-  box-shadow: inset 0 4px 8px rgba(0, 0, 0, .65), 0 10px 25px rgba(0, 0, 0, .45);
-  position: relative;
-  transition: background .4s ease, border-color .4s ease;
+/* O alternador de tema fica por cima de tudo: quanto mais quieto, melhor.
+   O <input> continua sendo um checkbox porque e nele que o app.js se pendura;
+   so a aparencia mudou. */
+.theme-switch {
+  display: grid;
+  place-items: center;
+  width: 38px; height: 38px;
+  border-radius: 12px;
+  cursor: pointer;
+  color: var(--text-soft);
+  transition: color .2s ease, background .2s ease;
 }
-.indicator-wrapper {
-  position: absolute; top: 50%; width: .85em; height: .85em;
-  display: flex; justify-content: center; align-items: center;
-  pointer-events: none;
-  transition: all .5s cubic-bezier(.34, 1.56, .64, 1);
+.theme-switch:hover { color: var(--text); background: var(--border); }
+.theme-switch:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-switch input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+.ts-icon {
+  grid-area: 1 / 1;
+  width: 19px; height: 19px;
+  transition: opacity .3s ease, transform .45s cubic-bezier(.34, 1.3, .64, 1);
 }
-.indicator-on-wrap { left: .7em; color: #00ffaa; opacity: .12; transform: translateY(-50%) scale(.7); }
-.indicator-off-wrap { right: .7em; color: #ff007f; opacity: .7; transform: translateY(-50%) scale(.95); filter: drop-shadow(0 0 3px rgba(255, 0, 127, .4)); }
-.pixel-coin-thumb {
-  width: 1.9em; height: 1.9em; border-radius: 50%;
-  background: #ff007f; border: 3.5px solid #16171d;
-  position: absolute; top: .12em; left: .12em;
-  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .28), inset 0 -3px 0 rgba(0, 0, 0, .28), 0 4px 8px rgba(0, 0, 0, .45), 0 0 15px rgba(255, 0, 127, .35);
-  display: flex; justify-content: center; align-items: center; overflow: hidden;
-  transform: translate3d(0, 0, 0) rotate(0deg);
-  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), background .4s ease, box-shadow .4s ease;
-}
-.pixel-coin-thumb::after {
-  content: ""; position: absolute; top: 0; left: -130%; width: 60%; height: 100%;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, .32) 50%, transparent 100%);
-  transform: skewX(-25deg); transition: left .5s cubic-bezier(.34, 1.56, .64, 1);
-}
-.face-svg { position: absolute; width: 1.35em; height: 1.35em; color: #16171d; transition: all .5s cubic-bezier(.34, 1.56, .64, 1); pointer-events: none; z-index: 2; }
-.face-sad { opacity: 1; transform: rotate(0deg) scale(1); }
-.face-happy { opacity: 0; transform: rotate(180deg) scale(.7); }
-.pixel-checkbox:checked ~ .pixel-toggle-track { background: #0b120f; border-color: #131715; }
-.pixel-checkbox:checked ~ .pixel-toggle-track .indicator-on-wrap { opacity: .85; transform: translateY(-50%) scale(1.15) rotate(5deg); filter: drop-shadow(0 0 4px rgba(0, 255, 170, .5)); }
-.pixel-checkbox:checked ~ .pixel-toggle-track .indicator-off-wrap { opacity: .1; transform: translateY(-50%) scale(.8) rotate(-5deg); filter: none; }
-.pixel-checkbox:checked ~ .pixel-toggle-track .pixel-coin-thumb { transform: translate3d(2.15em, 0, 0) rotate(360deg); background: #00ffaa; box-shadow: inset 0 3px 0 rgba(255, 255, 255, .32), inset 0 -3px 0 rgba(0, 0, 0, .22), 0 4px 8px rgba(0, 0, 0, .45), 0 0 18px rgba(0, 255, 170, .5); }
-.pixel-checkbox:checked ~ .pixel-toggle-track .pixel-coin-thumb::after { left: 130%; }
-.pixel-checkbox:checked ~ .pixel-toggle-track .face-sad { opacity: 0; transform: rotate(-180deg) scale(.7); }
-.pixel-checkbox:checked ~ .pixel-toggle-track .face-happy { opacity: 1; transform: rotate(0deg) scale(1); }
-.pixel-toggle-label:hover .pixel-coin-thumb { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.06); }
-.pixel-checkbox:checked ~ .pixel-toggle-track:hover .pixel-coin-thumb { transform: translate3d(2.15em, 0, 0) rotate(360deg) scale(1.06); }
-.pixel-toggle-label:active .pixel-coin-thumb { transform: translate3d(0, 0, 0) rotate(0deg) scale(.92); }
-.pixel-checkbox:checked ~ .pixel-toggle-track:active .pixel-coin-thumb { transform: translate3d(2.15em, 0, 0) rotate(360deg) scale(.92); }
+.ts-sun  { opacity: 0; transform: rotate(-80deg) scale(.5); }
+.ts-moon { opacity: 1; transform: none; }
+.theme-switch input:checked ~ .ts-sun  { opacity: 1; transform: none; }
+.theme-switch input:checked ~ .ts-moon { opacity: 0; transform: rotate(80deg) scale(.5); }
 
 /* =========================================================
    PERFIL
+   A foto fica do lado do nome, e nao por cima de um cartao: ocupa menos
+   de metade da altura e lê como cabecalho de portfolio, nao como rede
+   social.
    ========================================================= */
-.profile { position: relative; padding-top: 104px; }
-
-.profile__avatar {
-  position: absolute;
-  top: 0; left: 50%;
-  transform: translateX(-50%);
-  width: 176px; height: 176px;
-  border-radius: 42px;
-  background: linear-gradient(160deg, #2BA9E8 0%, var(--accent) 55%, #0479B0 100%);
-  box-shadow: 0 26px 48px -22px rgba(0, 0, 0, .75);
-  overflow: hidden;
-  display: grid; place-items: center;
-  z-index: 2;
-}
-.profile__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.profile__avatar .initials {
-  font-size: 58px; font-weight: 800; letter-spacing: -.02em;
-  color: var(--accent-ink);
-}
-
-.profile__card {
+.profile {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-xl);
   box-shadow: var(--shadow-card);
-  padding: 92px 22px 20px;
-  text-align: center;
+  padding: 20px;
 }
+
+.profile__top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile__avatar {
+  flex: none;
+  width: 88px; height: 88px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #2BA9E8 0%, var(--accent) 55%, #0479B0 100%);
+  box-shadow: 0 14px 28px -16px rgba(0, 0, 0, .8);
+  overflow: hidden;
+  display: grid; place-items: center;
+}
+.profile__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.profile__avatar .initials {
+  font-size: 30px; font-weight: 800; letter-spacing: -.02em;
+  color: var(--accent-ink);
+}
+
+.profile__id { min-width: 0; }
 
 .profile__name {
   margin: 0;
-  font-size: 27px; font-weight: 800; letter-spacing: -.02em;
-  line-height: 1.15;
+  font-size: 24px; font-weight: 800; letter-spacing: -.025em;
+  line-height: 1.1;
 }
-.profile__handle {
-  margin: 4px 0 0;
+.profile__role {
+  margin: 5px 0 0;
   font-size: 14px; font-weight: 500;
-  color: var(--muted);
-}
-
-.bio {
-  list-style: none;
-  margin: 20px 0 0;
-  padding: 0;
-  text-align: left;
-  display: flex; flex-direction: column; gap: 7px;
-}
-.bio li {
-  font-size: 13.5px; font-weight: 500;
-  letter-spacing: .02em;
   color: var(--text-soft);
-  display: flex; align-items: center; gap: 8px;
 }
-.bio li .emoji { font-size: 14px; line-height: 1; flex: none; }
-
 .profile__meta {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.meta {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 12px; font-weight: 500;
+  margin: 9px 0 0;
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 5px;
+  font-size: 11.5px; font-weight: 500;
   color: var(--muted);
 }
-.meta__divider { width: 1px; height: 14px; background: var(--border-strong); }
+.profile__meta svg { flex: none; }
+.meta__dot {
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .6;
+  margin: 0 2px;
+}
+
+.profile__tagline {
+  margin: 18px 0 0;
+  font-size: 14.5px; font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+/* etiquetas da stack: texto, nao cor — e o que mantem o topo calmo */
+.tags {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex; flex-wrap: wrap;
+  gap: 7px;
+}
+.tags li {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  font-size: 11.5px; font-weight: 600;
+  letter-spacing: .01em;
+  color: var(--text-soft);
+}
+
+@media (max-width: 360px) {
+  .profile__avatar { width: 74px; height: 74px; border-radius: 21px; }
+  .profile__name { font-size: 21px; }
+}
 
 /* =========================================================
    STATS SOCIAIS
@@ -776,33 +774,40 @@ html.lightbox-open { overflow: hidden; }
 /* =========================================================
    RODAPÉ / TOAST
    ========================================================= */
+/* O convite pra orçamento é o único pedido da página: ganha um painel
+   proprio pra nao parecer texto solto depois da galeria. */
 .cta {
-  padding: 4px 0 2px;
+  padding: 24px 20px 26px;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
   text-align: center;
 }
 .cta h2 {
   margin: 0;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.3;
   font-weight: 800;
+  letter-spacing: -.015em;
 }
 .cta p {
-  margin: 6px 0 14px;
+  margin: 7px 0 18px;
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 12.5px;
 }
 .cta__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 36px;
-  padding: 8px 15px;
+  min-height: 42px;
+  padding: 10px 20px;
   border: 1px solid rgba(255, 255, 255, .18);
-  border-radius: 9px;
+  border-radius: 12px;
   background: var(--accent);
   color: #FFFFFF;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
   box-shadow: 0 10px 22px -14px var(--accent);
@@ -896,12 +901,6 @@ html.lightbox-open { overflow: hidden; }
      email caber inteiro em vez de sair reticente */
   .link__sub,
   .link[data-span="2"] .link__sub { font-size: 10.5px; letter-spacing: 0; }
-}
-
-@media (max-width: 360px) {
-  .profile__avatar { width: 150px; height: 150px; border-radius: 36px; }
-  .profile { padding-top: 92px; }
-  .profile__card { padding-top: 80px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
