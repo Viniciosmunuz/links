@@ -470,6 +470,7 @@ a { color: inherit; }
 .t-dribbble  { background: linear-gradient(160deg, #F27BA5 0%, #E0457B 100%); }
 .t-accent    { background: linear-gradient(150deg, #FFD963 0%, #F5AE00 100%); --ink: #1A1300; }
 /* MenuFácil: o preto quente do app dele, pra logo laranja ficar em casa */
+.t-conectta  { background: linear-gradient(150deg, #8E2042 0%, #480D20 100%); }
 .t-menufacil { background: linear-gradient(150deg, #2A1A0D 0%, #120C07 100%); }
 .t-light     { background: linear-gradient(150deg, #FFFFFF 0%, #E7ECF3 100%); --ink: #0F172A; }
 

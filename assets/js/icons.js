@@ -126,6 +126,12 @@ const ICONS = {
     <path fill="#F9680B" fill-rule="evenodd" d="M218 498H692V508A122 122 0 0 1 570 620H340A122 122 0 0 1 218 508ZM425 545H483A11 11 0 0 1 483 567H425A11 11 0 0 1 425 545Z"/>
   </svg>`,
 
+  conectta: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="2.4" y="5" width="19.2" height="14" rx="3.2" fill="currentColor"/>
+    <path d="m4.6 8.4 6.3 4.3a2 2 0 0 0 2.2 0l6.3-4.3" fill="none" stroke="rgba(0,0,0,.34)" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M12 17.7c-1.7-1.2-3-2.3-3-3.5a1.55 1.55 0 0 1 3-.6 1.55 1.55 0 0 1 3 .6c0 1.2-1.3 2.3-3 3.5Z" fill="rgba(0,0,0,.34)"/>
+  </svg>`,
+
   bed: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
     fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M3 5.5v13M3 15.5h18v3"/>
