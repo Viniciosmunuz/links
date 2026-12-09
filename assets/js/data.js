@@ -84,14 +84,15 @@ const DATA = {
      card de "links" com o mesmo título (name). Pra mandar pra outro lugar,
      ponha href: "https://..." na carta.
      Auto Peças e Chatbot são telas ilustrativas, montadas a partir do
-     README de cada repositório; BarberFlow e Pousada são prints reais. */
+     README de cada repositório; MenuFácil, BarberFlow e Pousada são
+     prints reais do que está no ar. */
   gallery: [
-    { img: "menufacil-1",  name: "MenuFácil",          alt: "MenuFácil: plataforma de cardápio digital no navegador e no celular" },
+    { img: "menufacil-1",  name: "MenuFácil",          alt: "MenuFácil: o site do sistema no navegador e o cardápio do Papaléguas no celular" },
     { img: "barberflow-1", name: "BarberFlow",         alt: "BarberFlow: busca de barbearias no navegador e no celular" },
     { img: "pousada-1",    name: "Template Pousada",   alt: "Template Pousada: página inicial da Pousada Encanto da Floresta no navegador e no celular" },
     { img: "autopecas-1",  name: "Auto Peças",         alt: "Auto Peças: painel com estoque, vendas do dia e lucro do mês" },
     { img: "chatbot-1",    name: "Chatbot Papaleguas", alt: "Chatbot Papaleguas: pedido de delivery confirmado no WhatsApp" },
-    { img: "menufacil-2",  name: "MenuFácil",          alt: "MenuFácil: página do restaurante e cardápio com os pratos, no celular" },
+    { img: "menufacil-2",  name: "MenuFácil",          alt: "MenuFácil: cardápio do Papaléguas e a escolha de um produto, no celular" },
     { img: "barberflow-2", name: "BarberFlow",         alt: "BarberFlow: página da barbearia com a equipe e os serviços para agendar" },
     { img: "pousada-2",    name: "Template Pousada",   alt: "Template Pousada: acomodações e galeria da pousada no celular" },
     { img: "autopecas-2",  name: "Auto Peças",         alt: "Auto Peças: resumo do dia e vendas da semana no celular" },
